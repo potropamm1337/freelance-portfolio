@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>МайстерДім — ремонт квартир під ключ у Запоріжжі (демо)</title>
+<meta name="description" content="Ремонт квартир під ключ у Запоріжжі: фіксована ціна в договорі, гарантія 2 роки, онлайн-калькулятор вартості.">
+<style>
+  :root{
+    --bg:#faf8f5; --ink:#1d1d1f; --muted:#6b6b70; --line:#e7e2da;
+    --accent:#e2622b; --accent-dark:#c24f1d; --dark:#1f2a2e; --card:#fff;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:14px 28px;font-size:16px;font-weight:600;cursor:pointer;transition:background .2s,transform .2s}
+  .btn:hover{background:var(--accent-dark);transform:translateY(-1px)}
+  .btn--ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+  .btn--ghost:hover{background:var(--ink);color:#fff}
+
+  /* header */
+  header{position:sticky;top:0;z-index:20;background:rgba(250,248,245,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-weight:800;font-size:20px;letter-spacing:-.3px}
+  .logo span{color:var(--accent)}
+  .nav ul{display:flex;gap:28px;list-style:none;font-size:15px;color:var(--muted)}
+  .nav ul a:hover{color:var(--ink)}
+  .nav .phone{font-weight:700}
+  @media(max-width:860px){.nav ul{display:none}}
+
+  /* hero */
+  .hero{padding:72px 0 64px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  .badge{display:inline-block;background:#fde7dc;color:var(--accent-dark);font-weight:600;font-size:13px;padding:6px 12px;border-radius:999px;margin-bottom:18px}
+  h1{font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-1.2px;margin-bottom:18px}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lead{font-size:18px;color:var(--muted);max-width:540px;margin-bottom:28px}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+  .facts{display:flex;gap:32px;margin-top:40px;flex-wrap:wrap}
+  .facts b{display:block;font-size:28px;letter-spacing:-.5px}
+  .facts small{color:var(--muted);font-size:14px}
+  .hero-card{background:var(--dark);color:#fff;border-radius:24px;padding:32px;position:relative;overflow:hidden}
+  .hero-card:before{content:"";position:absolute;right:-80px;top:-80px;width:170px;height:170px;border-radius:50%;background:var(--accent);opacity:.85}
+  .hero-card p{max-width:78%}
+  .hero-card h3{position:relative;font-size:22px;margin-bottom:8px}
+  .hero-card p{position:relative;color:#b9c3c6;font-size:15px;margin-bottom:22px}
+  .stage{position:relative;display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid rgba(255,255,255,.1)}
+  .stage i{flex:none;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700}
+  .stage.done i{background:var(--accent)}
+  .stage span{font-size:15px}
+  .stage small{display:block;color:#93a1a5;font-size:13px}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+
+  section{padding:72px 0}
+  .sec-head{max-width:640px;margin-bottom:40px}
+  .sec-head h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.8px;line-height:1.15;margin-bottom:10px}
+  .sec-head p{color:var(--muted);font-size:17px}
+
+  /* services */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:box-shadow .2s,transform .2s}
+  .card:hover{box-shadow:0 12px 32px rgba(0,0,0,.07);transform:translateY(-3px)}
+  .icon{width:48px;height:48px;border-radius:12px;background:#fde7dc;display:grid;place-items:center;margin-bottom:18px}
+  .icon svg{width:24px;height:24px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:20px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:15px;margin-bottom:16px}
+  .card .price{font-weight:700}
+  .card .price small{color:var(--muted);font-weight:400}
+  @media(max-width:860px){.cards{grid-template-columns:1fr}}
+
+  /* calculator */
+  .calc{background:var(--dark);color:#fff;border-radius:28px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .calc h2{font-size:clamp(26px,3.2vw,36px);letter-spacing:-.6px;margin-bottom:10px}
+  .calc p.sub{color:#b9c3c6;margin-bottom:28px}
+  .field{margin-bottom:24px}
+  .field label{display:flex;justify-content:space-between;font-size:15px;margin-bottom:10px;color:#dfe5e6}
+  .field label b{color:#fff}
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  .seg{display:flex;flex-wrap:wrap;gap:8px}
+  .seg button{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:9px 16px;font-size:14px;cursor:pointer}
+  .seg button.on{background:var(--accent);border-color:var(--accent)}
+  .field label.check{display:flex;justify-content:flex-start;gap:10px;align-items:center;font-size:15px;color:#dfe5e6;margin-bottom:10px;cursor:pointer}
+  .check input{accent-color:var(--accent);width:18px;height:18px}
+  .result{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:32px;display:flex;flex-direction:column;justify-content:center}
+  .result small{color:#b9c3c6;font-size:14px}
+  .result .sum{font-size:clamp(36px,5vw,52px);font-weight:800;letter-spacing:-1px;margin:6px 0 4px}
+  .result .term{color:#dfe5e6;margin-bottom:24px}
+  .result ul{list-style:none;margin-bottom:28px;font-size:14px;color:#b9c3c6}
+  .result li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.12)}
+  @media(max-width:860px){.calc{grid-template-columns:1fr;padding:28px}}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+  .step{position:relative;padding-top:56px}
+  .step:before{counter-increment:s;content:"0" counter(s);position:absolute;top:0;left:0;font-size:36px;font-weight:800;color:var(--accent)}
+  .step h3{font-size:18px;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:15px}
+  @media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+  /* faq */
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";color:var(--accent);font-size:22px;line-height:1}
+  details[open] summary:after{content:"–"}
+  details p{color:var(--muted);margin-top:12px}
+
+  /* form */
+  .order{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px;box-shadow:0 20px 50px rgba(0,0,0,.06)}
+  .inp{margin-bottom:16px}
+  .inp label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+  .inp input,.inp select{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;background:#fff;transition:border-color .2s}
+  .inp input:focus,.inp select:focus{outline:none;border-color:var(--accent)}
+  .inp.err input{border-color:#d93a3a}
+  .inp .msg{display:none;color:#d93a3a;font-size:13px;margin-top:4px}
+  .inp.err .msg{display:block}
+  form .btn{width:100%;margin-top:6px}
+  .agree{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+  @media(max-width:860px){.order{grid-template-columns:1fr}}
+
+  /* modal */
+  .modal{position:fixed;inset:0;background:rgba(20,24,26,.55);display:none;place-items:center;z-index:50;padding:24px}
+  .modal.show{display:grid}
+  .modal-box{background:#fff;border-radius:24px;padding:40px;max-width:420px;text-align:center;animation:pop .25s ease}
+  .modal-box .ok{width:64px;height:64px;border-radius:50%;background:#e5f6ea;display:grid;place-items:center;margin:0 auto 18px}
+  .modal-box .ok svg{width:30px;height:30px;stroke:#1f9d4c;fill:none;stroke-width:3}
+  .modal-box h3{font-size:24px;margin-bottom:8px}
+  .modal-box p{color:var(--muted);margin-bottom:24px}
+  @keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+
+  footer{background:var(--dark);color:#93a1a5;padding:36px 0;font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer b{color:#fff}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo">Майстер<span>Дім</span></a>
+    <ul>
+      <li><a href="#services">Послуги</a></li>
+      <li><a href="#calc">Калькулятор</a></li>
+      <li><a href="#steps">Як працюємо</a></li>
+      <li><a href="#faq">Питання</a></li>
+    </ul>
+    <a href="#order" class="btn">Замовити замір</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <span class="badge">Запоріжжя та область</span>
+        <h1>Ремонт квартир <em>під ключ</em> з фіксованою ціною в договорі</h1>
+        <p class="lead">Беремо на себе все: від демонтажу до прибирання. Кошторис не змінюється в процесі робіт, а на всі роботи даємо гарантію 2 роки.</p>
+        <div class="hero-cta">
+          <a href="#calc" class="btn">Розрахувати вартість</a>
+          <a href="#order" class="btn btn--ghost">Безкоштовний замір</a>
+        </div>
+        <div class="facts">
+          <div><b>2 роки</b><small>гарантія на роботи</small></div>
+          <div><b>від 45 днів</b><small>термін ремонту</small></div>
+          <div><b>0 грн</b><small>замір і кошторис</small></div>
+        </div>
+      </div>
+      <div class="hero-card reveal">
+        <h3>Ваш ремонт онлайн</h3>
+        <p>Щотижня надсилаємо фотозвіт та оновлений графік робіт.</p>
+        <div class="stage done"><i>✓</i><span>Замір і кошторис<small>виконано</small></span></div>
+        <div class="stage done"><i>✓</i><span>Демонтаж та електрика<small>виконано</small></span></div>
+        <div class="stage done"><i>3</i><span>Стяжка та штукатурка<small>у процесі · тиждень 3</small></span></div>
+        <div class="stage"><i>4</i><span>Плитка й сантехніка<small>за графіком</small></span></div>
+        <div class="stage"><i>5</i><span>Чистове оздоблення<small>за графіком</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Що ми робимо</h2>
+        <p>Обирайте формат ремонту під бюджет. Ціни вказані за м² підлоги без урахування матеріалів.</p>
+      </div>
+      <div class="cards">
+        <div class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></div>
+          <h3>Косметичний</h3>
+          <p>Шпалери або фарбування, ламінат, плінтуси, заміна розеток. Швидко освіжити житло.</p>
+          <div class="price">від 2 900 грн <small>/ м²</small></div>
+        </div>
+        <div class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div>
+          <h3>Капітальний</h3>
+          <p>Демонтаж, нова електрика й сантехніка, вирівнювання стін, стяжка, плитка, чистове оздоблення.</p>
+          <div class="price">від 6 500 грн <small>/ м²</small></div>
+        </div>
+        <div class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></div>
+          <h3>Дизайнерський</h3>
+          <p>Ремонт за дизайн-проєктом: складні стелі, приховані двері, авторський нагляд на об'єкті.</p>
+          <div class="price">від 9 800 грн <small>/ м²</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="calc">
+    <div class="wrap">
+      <div class="calc reveal">
+        <div>
+          <h2>Калькулятор вартості</h2>
+          <p class="sub">Попередній розрахунок за 30 секунд. Точну ціну фіксуємо в договорі після заміру.</p>
+          <div class="field">
+            <label>Площа квартири <b><span id="areaVal">54</span> м²</b></label>
+            <input type="range" id="area" min="20" max="200" value="54">
+          </div>
+          <div class="field">
+            <label>Тип ремонту</label>
+            <div class="seg" id="type">
+              <button type="button" data-rate="2900">Косметичний</button>
+              <button type="button" data-rate="6500" class="on">Капітальний</button>
+              <button type="button" data-rate="9800">Дизайнерський</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Додатково</label>
+            <label class="check"><input type="checkbox" data-add="18000"> Заміна вікон (до 4 шт.)</label>
+            <label class="check"><input type="checkbox" data-add="25000"> Дизайн-проєкт</label>
+            <label class="check"><input type="checkbox" data-add="9500"> Закупівля й доставка матеріалів</label>
+          </div>
+        </div>
+        <div class="result">
+          <small>Орієнтовна вартість робіт</small>
+          <div class="sum" id="sum">0 грн</div>
+          <div class="term" id="term">Термін: —</div>
+          <ul>
+            <li><span>Роботи</span><span id="rWork">—</span></li>
+            <li><span>Додаткові послуги</span><span id="rAdd">—</span></li>
+            <li><span>Замір і кошторис</span><span>безкоштовно</span></li>
+          </ul>
+          <a href="#order" class="btn" id="calcCta">Зафіксувати ціну</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="steps">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Як ми працюємо</h2>
+        <p>Прозорий процес без сюрпризів у кошторисі.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><h3>Замір</h3><p>Виїжджаємо в зручний час, робимо обміри та фото об'єкта.</p></div>
+        <div class="step reveal"><h3>Кошторис</h3><p>За 2 дні готуємо детальний кошторис з переліком робіт.</p></div>
+        <div class="step reveal"><h3>Договір</h3><p>Фіксуємо ціну, терміни та графік оплат за етапами.</p></div>
+        <div class="step reveal"><h3>Ремонт</h3><p>Щотижневі фотозвіти, здача кожного етапу з підписом акта.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal"><h2>Часті питання</h2></div>
+      <details class="reveal"><summary>Чи може змінитися ціна в процесі ремонту?</summary><p>Ні. Ціна робіт фіксується в договорі. Змінитися вона може лише тоді, коли ви самі додаєте нові роботи, і лише після підписання додаткової угоди.</p></details>
+      <details class="reveal"><summary>Хто купує матеріали?</summary><p>Як вам зручніше: ви самі за нашим списком, або ми з доставкою на об'єкт і чеками від постачальників.</p></details>
+      <details class="reveal"><summary>Як відбувається оплата?</summary><p>Поетапно: передоплата за перший етап, далі оплата після приймання кожного етапу за актом.</p></details>
+      <details class="reveal"><summary>Що входить у гарантію?</summary><p>Усі виконані роботи протягом 2 років. Якщо щось трапиться з нашої вини, усунемо безкоштовно.</p></details>
+    </div>
+  </section>
+
+  <section id="order">
+    <div class="wrap order">
+      <div class="sec-head reveal">
+        <h2>Замовте безкоштовний замір</h2>
+        <p>Залиште номер, і ми передзвонимо протягом 15 хвилин у робочий час, щоб погодити дату візиту.</p>
+      </div>
+      <form id="form" class="reveal" novalidate>
+        <div class="inp">
+          <label for="name">Ваше ім'я</label>
+          <input id="name" name="name" autocomplete="given-name" placeholder="Олена">
+          <div class="msg">Вкажіть, будь ласка, ім'я</div>
+        </div>
+        <div class="inp">
+          <label for="phone">Телефон</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="+38 (0__) ___-__-__">
+          <div class="msg">Перевірте номер телефону</div>
+        </div>
+        <div class="inp">
+          <label for="kind">Тип ремонту</label>
+          <select id="kind" name="kind">
+            <option>Косметичний</option>
+            <option selected>Капітальний</option>
+            <option>Дизайнерський</option>
+            <option>Ще не визначився</option>
+          </select>
+        </div>
+        <button class="btn" type="submit">Отримати замір</button>
+        <p class="agree">Натискаючи кнопку, ви погоджуєтесь на обробку персональних даних</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>МайстерДім</b> · демонстраційний лендинг для портфоліо, компанія вигадана</span>
+    <span>Дизайн і розробка: Midorya, Freelancehunt</span>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-box">
+    <div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div>
+    <h3 id="mTitle">Заявку прийнято!</h3>
+    <p id="mText">Ми передзвонимо вам найближчим часом.</p>
+    <button class="btn" id="mClose">Добре</button>
+  </div>
+</div>
+
+<script>
+  const fmt = n => n.toLocaleString('uk-UA').replace(/ /g,' ') + ' грн';
+  const area = document.getElementById('area');
+  const areaVal = document.getElementById('areaVal');
+  const typeBtns = [...document.querySelectorAll('#type button')];
+  const adds = [...document.querySelectorAll('[data-add]')];
+
+  function calc(){
+    const a = +area.value;
+    areaVal.textContent = a;
+    const rate = +document.querySelector('#type .on').dataset.rate;
+    const work = a * rate;
+    const add = adds.filter(c => c.checked).reduce((s,c) => s + +c.dataset.add, 0);
+    document.getElementById('sum').textContent = fmt(work + add);
+    document.getElementById('rWork').textContent = fmt(work);
+    document.getElementById('rAdd').textContent = add ? fmt(add) : '—';
+    const days = Math.round((rate > 6000 ? 35 : 15) + a * (rate > 9000 ? 0.75 : 0.45));
+    document.getElementById('term').textContent = 'Термін: близько ' + days + ' днів';
+    document.getElementById('kind').value = document.querySelector('#type .on').textContent;
+  }
+  area.addEventListener('input', calc);
+  typeBtns.forEach(b => b.addEventListener('click', () => { typeBtns.forEach(x => x.classList.remove('on')); b.classList.add('on'); calc(); }));
+  adds.forEach(c => c.addEventListener('change', calc));
+  calc();
+
+  // phone mask
+  const phone = document.getElementById('phone');
+  phone.addEventListener('input', () => {
+    let d = phone.value.replace(/\D/g,'');
+    if (d.startsWith('38')) d = d.slice(2);
+    if (d && d[0] !== '0') d = '0' + d;
+    d = d.slice(0,10);
+    let out = '+38';
+    if (d.length) out += ' (' + d.slice(0,3);
+    if (d.length >= 3) out += ') ' + d.slice(3,6);
+    if (d.length >= 6) out += '-' + d.slice(6,8);
+    if (d.length >= 8) out += '-' + d.slice(8,10);
+    phone.value = out;
+  });
+
+  // form
+  const form = document.getElementById('form');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('name');
+    const okName = name.value.trim().length >= 2;
+    const okPhone = phone.value.replace(/\D/g,'').length === 12;
+    name.parentElement.classList.toggle('err', !okName);
+    phone.parentElement.classList.toggle('err', !okPhone);
+    if (!okName || !okPhone) return;
+    // У реальному проєкті тут відправка заявки: fetch('/api/lead') → Telegram-бот / CRM / email
+    document.getElementById('mText').textContent = name.value.trim() + ', дякуємо! Передзвонимо на ' + phone.value + ' протягом 15 хвилин у робочий час.';
+    document.getElementById('modal').classList.add('show');
+    form.reset();
+  });
+  document.getElementById('mClose').onclick = () => document.getElementById('modal').classList.remove('show');
+  document.getElementById('modal').onclick = e => { if (e.target.id === 'modal') e.currentTarget.classList.remove('show'); };
+
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
